@@ -650,6 +650,7 @@
   <div class="header-utils">
     <a href="/faq/">FAQ</a>
     <a href="/about/#contact">Inquire</a>
+    <a href="/cart/">Cart <span class="cart-count" id="cartCountBadge" style="display:none;">0</span></a>
   </div>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -663,6 +664,7 @@
   <a href="/shop/">Shop</a>
   <a href="/about/">About</a>
   <a href="/about/#contact">Contact</a>
+  <a href="/cart/">Cart <span class="cart-count" id="drawerCartBadge" style="display:none;background:var(--color-obsidian-ink);color:var(--color-paper);border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;"></span></a>
 </nav>
 
 <!-- HERO -->
@@ -814,6 +816,7 @@
     <a href="/process/">Process</a>
     <a href="/ikat-weaving/">Ikat Weaving</a>
     <a href="/about/#contact">Contact</a>
+  <a href="/cart/">Cart <span class="cart-count" id="drawerCartBadge" style="display:none;background:var(--color-obsidian-ink);color:var(--color-paper);border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;"></span></a>
   </div>
   <div class="footer-col">
     <h5>Info</h5>
@@ -839,5 +842,16 @@
   overlay?.addEventListener('click', closeDrawer);
 </script>
 
+<script>
+/* ── Cart badge ── */
+function getCart() { try { return JSON.parse(localStorage.getItem('wungu_cart') || '[]'); } catch { return []; } }
+function updateCartBadge() {
+  const total = getCart().reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cartCountBadge');
+  if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'inline-flex' : 'none'; }
+  const drawer = document.getElementById('drawerCartBadge'); if (drawer) { drawer.textContent = total; drawer.style.display = total > 0 ? 'inline' : 'none'; }
+}
+updateCartBadge();
+</script>
 </body>
 </html>

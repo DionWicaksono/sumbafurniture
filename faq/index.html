@@ -552,6 +552,7 @@
   <a href="/shop/">Shop</a>
   <a href="/about/">About</a>
   <a href="/about/#contact">Contact</a>
+  <a href="/cart/">Cart <span class="cart-count" id="drawerCartBadge" style="display:none;background:var(--color-obsidian-ink);color:var(--color-paper);border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;"></span></a>
 </nav>
 
 <!-- FAQ HERO -->
@@ -635,6 +636,7 @@
     <a href="/process/">Process</a>
     <a href="/ikat-weaving/">Ikat Weaving</a>
     <a href="/about/#contact">Contact</a>
+  <a href="/cart/">Cart <span class="cart-count" id="drawerCartBadge" style="display:none;background:var(--color-obsidian-ink);color:var(--color-paper);border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;"></span></a>
   </div>
   <div class="footer-col">
     <h5>Info</h5>
@@ -675,6 +677,7 @@ function updateCartBadge() {
   const total = getCart().reduce((s, i) => s + i.qty, 0);
   const badge = document.getElementById('cartCountBadge');
   if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'inline-flex' : 'none'; }
+  const drawer = document.getElementById('drawerCartBadge'); if (drawer) { drawer.textContent = total; drawer.style.display = total > 0 ? 'inline' : 'none'; }
 }
 updateCartBadge();
 </script>
