@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Keep cart out of search indexes
+Disallow: /cart/
+
+# Sitemap
+Sitemap: https://sumbafurniture.com/sitemap.xml

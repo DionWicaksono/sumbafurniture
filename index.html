@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wungu — Handmade Teak & Suar Furniture, Waingapu Sumba | Made to Order</title>
+<meta name="description" content="Wungu crafts hand-joined teak, suar, and ebony furniture with ikat-woven seats in Waingapu, Sumba. Custom dimensions, trade pricing, and worldwide shipping. Ideal for architects, interior designers, and hospitality projects in Eastern Indonesia.">
+  <meta name="keywords" content="sumba furniture, teak furniture indonesia, handmade furniture waingapu, ikat weave chair, custom furniture ntt, furniture architect sumba, suar wood furniture, furniture supplier east indonesia">
+<link rel="canonical" href="https://sumbafurniture.com/">
+<link rel="llms" type="text/plain" href="https://sumbafurniture.com/llms.txt" title="LLM-readable site overview">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wungu">
+<meta property="og:title" content="Wungu — Handmade Furniture from Sumba, Indonesia">
+<meta property="og:description" content="Hand-joined teak, suar & ebony furniture made to order in our Waingapu workshop. Ikat-woven seats, custom dimensions, trade enquiries welcome. Ships worldwide.">
+<meta property="og:url" content="https://sumbafurniture.com/">
+<meta property="og:image" content="https://sumbafurniture.com/og-image.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wungu — Handmade Furniture from Sumba, Indonesia">
+<meta name="twitter:description" content="Made-to-order teak and suar furniture from a family workshop in Waingapu, Sumba. Architects and designers: trade pricing available.">
+<meta name="twitter:image" content="https://sumbafurniture.com/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Wungu",
+  "url": "https://sumbafurniture.com/",
+  "logo": "https://sumbafurniture.com/logo.png",
+  "description": "Handmade furniture workshop in Waingapu, Sumba, Indonesia, producing hand-joined teak, suar, and ebony furniture with traditional ikat-woven seats.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Nusantara 14",
+    "addressLocality": "Waingapu",
+    "addressRegion": "Sumba Timur",
+    "addressCountry": "ID"
+  },
+  "email": "studio@sumbafurniture.com"
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-obsidian-ink: #1c1717;
+    --color-paper: #ffffff;
+    --color-bone: #f0f0f0;
+    --color-eucalyptus-mist: #a9aea9;
+    --font-main: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --text-caption: 11px;
+    --text-body: 13px;
+    --text-body-lg: 14px;
+    --text-heading-sm: 18px;
+    --text-heading: 20px;
+    --text-display: 32px;
+    --spacing-6: 6px;
+    --spacing-12: 12px;
+    --spacing-18: 18px;
+    --spacing-24: 24px;
+    --spacing-36: 36px;
+    --spacing-60: 60px;
+    --spacing-90: 90px;
+    --spacing-120: 120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    font-weight: 400;
+    background: var(--color-paper);
+    color: var(--color-obsidian-ink);
+    font-size: var(--text-body);
+    line-height: 1.45;
+    letter-spacing: 0.21px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: var(--color-obsidian-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+  a:hover { color: var(--color-eucalyptus-mist); }
+
+  /* ANNOUNCEMENT BANNER */
+  .announcement {
+    background: var(--color-eucalyptus-mist);
+    color: var(--color-obsidian-ink);
+    font-size: var(--text-caption);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 10px var(--spacing-24);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px var(--spacing-36);
+  }
+  .announcement span { opacity: 0.7; }
+
+  /* HEADER */
+  header {
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-bone);
+    padding: var(--spacing-18) var(--spacing-36);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: var(--text-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-obsidian-ink);
+    font-size: 13px;
+  }
+  .logo:hover { color: var(--color-obsidian-ink); }
+
+  nav {
+    display: flex;
+    gap: var(--spacing-36);
+  }
+  nav a {
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  .header-utils {
+    display: flex;
+    gap: var(--spacing-24);
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .header-utils a { text-decoration: none; }
+  .header-utils a:hover { text-decoration: underline; }
+
+  /* MOBILE MENU TOGGLE */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    color: var(--color-obsidian-ink);
+  }
+  .menu-toggle svg { display: block; width: 20px; height: 20px; }
+
+  /* MOBILE DRAWER */
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(82vw, 320px);
+    height: 100%;
+    background: var(--color-paper);
+    z-index: 200;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-24);
+    box-shadow: -1px 0 0 var(--color-bone);
+  }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-close {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--color-obsidian-ink);
+    cursor: pointer;
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-36);
+  }
+  .mobile-drawer a {
+    font-size: var(--text-heading-sm);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: var(--spacing-18) 0;
+    border-bottom: 1px solid var(--color-bone);
+  }
+  .mobile-drawer a:hover { color: var(--color-eucalyptus-mist); }
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,23,23,0.4);
+    z-index: 199;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+  }
+
+  .hero-image {
+    overflow: hidden;
+    background: var(--color-bone);
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%);
+  }
+
+  /* Placeholder image using CSS art for hero */
+  .img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #d4c9b8 0%, #c2b49a 40%, #a89880 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: var(--spacing-36);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='10' y='10' width='40' height='35' fill='none' stroke='%231c171730' stroke-width='1'/%3E%3Crect x='16' y='30' width='6' height='15' fill='%231c171730'/%3E%3Crect x='38' y='30' width='6' height='15' fill='%231c171730'/%3E%3C/svg%3E") repeat;
+    opacity: 0.3;
+  }
+
+  .img-placeholder-dark {
+    background: linear-gradient(160deg, #3a3028 0%, #2a2218 60%, #1c1717 100%);
+  }
+
+  .img-placeholder-mid {
+    background: linear-gradient(135deg, #b5aa98 0%, #9a8f7c 50%, #7d7265 100%);
+  }
+
+  .img-placeholder-light {
+    background: linear-gradient(135deg, #e8e0d0 0%, #d4c8b0 50%, #c0b498 100%);
+  }
+
+  /* Furniture silhouette SVG embedded */
+  .furniture-svg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.18;
+  }
+
+  .hero-text {
+    padding: var(--spacing-60) var(--spacing-60) var(--spacing-60) var(--spacing-90);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--spacing-24);
+  }
+
+  .eyebrow {
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-eucalyptus-mist);
+  }
+
+  h1 {
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    max-width: 520px;
+  }
+
+  .hero-body {
+    font-size: var(--text-body-lg);
+    line-height: 1.65;
+    max-width: 380px;
+    color: #4a4040;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--spacing-36);
+    align-items: center;
+    margin-top: var(--spacing-12);
+  }
+
+  .btn-text {
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-obsidian-ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-text:hover { color: var(--color-eucalyptus-mist); border-color: var(--color-eucalyptus-mist); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--color-bone);
+    margin: 0;
+  }
+
+  /* SECTION LABEL ROW */
+  .section-label-row {
+    padding: var(--spacing-36) var(--spacing-36) var(--spacing-24);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .section-label {
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--color-bone);
+    margin-bottom: var(--spacing-120);
+  }
+
+  .product-cell {
+    background: var(--color-paper);
+  }
+
+  .product-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    display: block;
+  }
+
+  .product-image .img-placeholder {
+    height: 100%;
+  }
+
+  .product-caption {
+    padding: var(--spacing-12) var(--spacing-12) var(--spacing-24);
+  }
+
+  .product-name {
+    font-size: var(--text-caption);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .product-spec {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-eucalyptus-mist);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .product-link {
+    font-size: var(--text-caption);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* FULL BLEED EDITORIAL */
+  .editorial-block {
+    position: relative;
+    height: 70vh;
+    overflow: hidden;
+    margin-bottom: 1px;
+  }
+
+  .editorial-block .img-placeholder {
+    height: 100%;
+    width: 100%;
+  }
+
+  .editorial-caption {
+    padding: var(--spacing-18) var(--spacing-36);
+    background: var(--color-paper);
+  }
+
+  /* STATEMENT SECTION */
+  .statement {
+    background: var(--color-bone);
+    padding: var(--spacing-120) var(--spacing-36);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-90);
+    align-items: center;
+  }
+
+  .statement-text h2 {
+    font-size: clamp(22px, 2.8vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    max-width: 480px;
+    margin-bottom: var(--spacing-24);
+  }
+
+  .statement-text p {
+    font-size: var(--text-body-lg);
+    line-height: 1.7;
+    max-width: 380px;
+    color: #4a4040;
+    margin-bottom: var(--spacing-24);
+  }
+
+  .statement-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  /* TWO-UP GRID */
+  .two-up {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--color-bone);
+    margin: var(--spacing-120) 0 1px;
+  }
+
+  .two-up-cell {
+    background: var(--color-paper);
+  }
+
+  .two-up-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+  }
+
+  .two-up-caption {
+    padding: var(--spacing-18) var(--spacing-24) var(--spacing-36);
+  }
+
+  .two-up-caption h3 {
+    font-size: var(--text-heading-sm);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: var(--spacing-12);
+  }
+
+  /* PHILOSOPHY STRIP */
+  .philosophy {
+    padding: var(--spacing-90) var(--spacing-36);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-60);
+    border-top: 1px solid var(--color-bone);
+    border-bottom: 1px solid var(--color-bone);
+    margin: var(--spacing-120) 0;
+  }
+
+  .philosophy-item h4 {
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-18);
+  }
+
+  .philosophy-item p {
+    font-size: var(--text-body-lg);
+    line-height: 1.7;
+    color: #4a4040;
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--color-obsidian-ink);
+    color: var(--color-paper);
+    padding: var(--spacing-90) var(--spacing-36);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-60);
+  }
+
+  .newsletter h2 {
+    font-size: var(--text-heading);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    max-width: 320px;
+    line-height: 1.3;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: var(--spacing-24);
+    align-items: flex-end;
+    flex: 1;
+    max-width: 480px;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+    color: var(--color-paper);
+    font-family: var(--font-main);
+    font-size: var(--text-body-lg);
+    padding: var(--spacing-6) 0;
+    outline: none;
+    font-weight: 400;
+  }
+
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+
+  .newsletter-form button {
+    background: none;
+    border: none;
+    color: var(--color-paper);
+    font-family: var(--font-main);
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+    padding-bottom: var(--spacing-6);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .newsletter-form button:hover { color: var(--color-eucalyptus-mist); border-color: var(--color-eucalyptus-mist); }
+
+  /* FOOTER */
+  footer {
+    background: var(--color-paper);
+    border-top: 1px solid var(--color-bone);
+    padding: var(--spacing-60) var(--spacing-36) var(--spacing-36);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--spacing-60);
+  }
+
+  .footer-brand .logo {
+    display: block;
+    margin-bottom: var(--spacing-18);
+    font-size: 13px;
+  }
+
+  .footer-brand p {
+    font-size: var(--text-caption);
+    line-height: 1.65;
+    color: #6a6060;
+    max-width: 240px;
+  }
+
+  .footer-col h5 {
+    font-size: var(--text-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-18);
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: var(--text-caption);
+    text-decoration: none;
+    margin-bottom: var(--spacing-12);
+    color: #4a4040;
+  }
+  .footer-col a:hover { color: var(--color-obsidian-ink); text-decoration: underline; }
+
+  .footer-bottom {
+    padding: var(--spacing-24) var(--spacing-36);
+    border-top: 1px solid var(--color-bone);
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-caption);
+    color: #8a8080;
+  }
+
+  /* Embedded SVG furniture art */
+  .art-chair {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image { min-height: 60vw; }
+    .hero-text { padding: var(--spacing-36) var(--spacing-24); }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+    .two-up { grid-template-columns: 1fr; }
+    .statement { grid-template-columns: 1fr; padding: var(--spacing-60) var(--spacing-24); }
+    .philosophy { grid-template-columns: 1fr; padding: var(--spacing-60) var(--spacing-24); }
+    .newsletter { flex-direction: column; padding: var(--spacing-60) var(--spacing-24); }
+    footer { grid-template-columns: 1fr 1fr; gap: var(--spacing-36); padding: var(--spacing-36) var(--spacing-24); }
+    header { padding: var(--spacing-12) var(--spacing-18); }
+    nav, .header-utils { display: none; }
+    .menu-toggle { display: block; }
+  }
+
+  @media (max-width: 480px) {
+    footer { grid-template-columns: 1fr; gap: var(--spacing-24, 24px); padding: var(--spacing-36, 36px) var(--spacing-18, 18px); } .footer-bottom { flex-direction: column; gap: 6px; text-align: center; padding: var(--spacing-18, 18px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div class="announcement">
+  <span>New collection</span>
+  Made by hand in Sumba, Indonesia
+  <span>Ships worldwide</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="/" class="logo">Wungu</a>
+  <nav>
+    <a href="/shop/">Shop</a>
+    <a href="/about/">About</a>
+    <a href="/process/">Process</a>
+  </nav>
+  <div class="header-utils">
+    <a href="/faq/">FAQ</a>
+    <a href="/about/#contact">Inquire</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<nav class="mobile-drawer" id="mobileDrawer">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="/">Home</a>
+  <a href="/shop/">Shop</a>
+  <a href="/about/">About</a>
+  <a href="/about/#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-image">
+    <img src="/img/hero-studio.webp" alt="Wungu workshop chair" style="width:100%;height:100%;object-fit:cover;display:block;">
+  </div>
+  <div class="hero-text">
+    <span class="eyebrow">Sumba, East Nusa Tenggara</span>
+    <h1>Furniture made to outlast a generation</h1>
+    <p class="hero-body">Each piece begins as raw timber from sustainably sourced Sumba forests, shaped by hand using techniques passed down through three generations of local craftsmen.</p>
+    <div class="hero-actions">
+      <a href="/shop/" class="btn-text">View the Collection</a>
+      <a href="/about/">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURED PRODUCTS -->
+<div class="section-label-row">
+  <span class="section-label">Current Collection</span>
+  <a href="/shop/" style="font-size:var(--text-caption);letter-spacing:0.05em;text-transform:uppercase;">View All</a>
+</div>
+
+<div class="product-grid">
+
+  <div class="product-cell">
+    <div class="product-image">
+      <img src="/img/lewa-bench.webp" alt="Lewa Bench" style="width:100%;height:100%;object-fit:contain;display:block;padding:20px;">
+    </div>
+    <div class="product-caption">
+      <div class="product-name">Lewa Bench — Suar Wood with Ikat Seat</div>
+      <div class="product-spec">IDR 4.800.000</div>
+      <a href="/shop/#lewa-bench" class="product-link">View piece</a>
+    </div>
+  </div>
+
+  <div class="product-cell">
+    <div class="product-image">
+      <img src="/img/rende-table.webp" alt="Rende Side Table" style="width:100%;height:100%;object-fit:contain;display:block;padding:20px;">
+    </div>
+    <div class="product-caption">
+      <div class="product-name">Rende Side Table — Ebony Turned Base</div>
+      <div class="product-spec">IDR 3.200.000</div>
+      <a href="/shop/#rende-table" class="product-link">View piece</a>
+    </div>
+  </div>
+
+  <div class="product-cell">
+    <div class="product-image">
+      <img src="/img/waikabubak-chair.webp" alt="Waikabubak Chair" style="width:100%;height:100%;object-fit:contain;display:block;padding:20px;">
+    </div>
+    <div class="product-caption">
+      <div class="product-name">Waikabubak Chair — Hand-lashed Teak Frame</div>
+      <div class="product-spec">IDR 6.500.000</div>
+      <a href="/shop/#waikabubak-chair" class="product-link">View piece</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FULL BLEED EDITORIAL -->
+<div class="editorial-block">
+  <img src="/img/sumba-dining-table.webp" alt="Sumba Dining Table" style="width:100%;height:100%;object-fit:contain;display:block;">
+</div>
+<div class="editorial-caption">
+  <p style="font-size:var(--text-caption);letter-spacing:0.05em;">The Sumba Dining Table — Extended in teak, seats eight. <a href="/shop/#dining">Available to order</a></p>
+</div>
+
+<!-- STATEMENT SECTION -->
+<section class="statement">
+  <div class="statement-text">
+    <h2>Craft without shortcuts. Material without compromise.</h2>
+    <p>Wungu pieces are made in our workshop in Waingapu, using teak, suar, and ebony from certified Sumba forestry. Each joint is hand-cut; no compressed wood, no veneers, no filler.</p>
+    <a href="/process/" class="btn-text">How we work</a>
+  </div>
+  <div class="statement-image">
+      <img src="https://placehold.co/800x600/d4c8a8/3a2810?text=Craft+%26+Joinery" alt="Craft and joinery detail" style="width:100%;height:100%;object-fit:cover;display:block;">
+  </div>
+</section>
+
+<!-- TWO-UP EDITORIAL GRID -->
+<div class="two-up">
+  <div class="two-up-cell">
+    <div class="two-up-image">
+      <img src="https://placehold.co/800x800/1c1717/c8b89a?text=Open+Shelving" alt="Open shelving in blackened suar" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+    <div class="two-up-caption">
+      <h3>Open Shelving in Blackened Suar</h3>
+      <p style="font-size:var(--text-body-lg);color:#4a4040;line-height:1.6;margin-bottom:var(--spacing-12);">Available in three widths. Wax finished, ready to ship within 6–8 weeks.</p>
+      <a href="/shop/#shelving" class="btn-text">Shop Storage</a>
+    </div>
+  </div>
+  <div class="two-up-cell">
+    <div class="two-up-image">
+      <img src="https://placehold.co/800x800/e8dcc8/5a3810?text=Ikat+Weave" alt="Sumba ikat woven seat" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+    <div class="two-up-caption">
+      <h3>Ikat-Woven Seats</h3>
+      <p style="font-size:var(--text-body-lg);color:#4a4040;line-height:1.6;margin-bottom:var(--spacing-12);">Traditional Sumba hand-weaving integrated into chair and bench seats. Each pattern is unique.</p>
+      <a href="/ikat-weaving/" class="btn-text">About the Craft</a>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY STRIP -->
+<section class="philosophy">
+  <div class="philosophy-item">
+    <h4>Material</h4>
+    <p>Teak, suar, ebony, and bamboo from Sumba's certified forestry programs. We work only with what grows here.</p>
+  </div>
+  <div class="philosophy-item">
+    <h4>Time</h4>
+    <p>Most pieces require 4–8 weeks from order to delivery. Good furniture cannot be rushed. We do not hold stock.</p>
+  </div>
+  <div class="philosophy-item">
+    <h4>Place</h4>
+    <p>Made entirely in Waingapu. Our workshop employs twelve craftspeople from the local community. No outsourcing.</p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>New pieces, once a month. No noise.</h2>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com">
+    <button type="submit">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="/" class="logo">Wungu</a>
+    <p>Handmade furniture from Sumba, Indonesia. Each piece made to order in our Waingapu workshop.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Shop</h5>
+    <a href="/shop/#seating">Seating</a>
+    <a href="/shop/#tables">Tables</a>
+    <a href="/shop/#storage">Storage</a>
+    <a href="/shop/#custom">Custom Orders</a>
+  </div>
+  <div class="footer-col">
+    <h5>Studio</h5>
+    <a href="/about/">About Wungu</a>
+    <a href="/process/">Process</a>
+    <a href="/ikat-weaving/">Ikat Weaving</a>
+    <a href="/about/#contact">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h5>Info</h5>
+    <a href="/wood-care/">Wood Care</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/about/#shipping">Shipping</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Wungu Studio, Waingapu, Sumba</span>
+  <span>Made by hand. Not at scale.</span>
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  const drawerClose = document.getElementById('drawerClose');
+  function openDrawer() { drawer.classList.add('open'); overlay.classList.add('open'); }
+  function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+  menuToggle?.addEventListener('click', openDrawer);
+  drawerClose?.addEventListener('click', closeDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+</script>
+
+</body>
+</html>

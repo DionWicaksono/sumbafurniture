@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Wungu Sumba Furniture</title>
+<meta name="description" content="Review your Wungu order before sending via WhatsApp. Handmade teak and suar furniture from Waingapu, Sumba.">
+<link rel="canonical" href="https://sumbafurniture.com/cart/">
+<meta name="robots" content="noindex">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-obsidian-ink: #1c1717;
+    --color-paper: #ffffff;
+    --color-bone: #f0f0f0;
+    --color-eucalyptus-mist: #a9aea9;
+    --font-main: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --text-caption: 11px;
+    --text-body-lg: 14px;
+    --text-heading-sm: 18px;
+    --text-heading: 20px;
+    --text-display: 32px;
+    --spacing-6: 6px;
+    --spacing-12: 12px;
+    --spacing-18: 18px;
+    --spacing-24: 24px;
+    --spacing-36: 36px;
+    --spacing-60: 60px;
+    --spacing-90: 90px;
+    --spacing-120: 120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-main);
+    font-weight: 400;
+    background: var(--color-paper);
+    color: var(--color-obsidian-ink);
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.21px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--color-obsidian-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.2s; }
+  a:hover { color: var(--color-eucalyptus-mist); }
+
+  /* ── ANNOUNCEMENT ── */
+  .announcement { background: var(--color-eucalyptus-mist); color: var(--color-obsidian-ink); font-size: var(--text-caption); letter-spacing: 0.05em; text-transform: uppercase; text-align: center; padding: 10px var(--spacing-24); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px var(--spacing-36); }
+  .announcement span { opacity: 0.7; }
+
+  /* ── HEADER ── */
+  header { background: var(--color-paper); border-bottom: 1px solid var(--color-bone); padding: var(--spacing-18) var(--spacing-36); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--color-obsidian-ink); }
+  .logo:hover { color: var(--color-obsidian-ink); }
+  nav { display: flex; gap: var(--spacing-36); }
+  nav a { font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav a.active { text-decoration: underline; }
+  .header-utils { display: flex; gap: var(--spacing-24); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; align-items: center; }
+  .header-utils a { text-decoration: none; }
+  .header-utils a:hover { text-decoration: underline; }
+  .cart-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--color-obsidian-ink); color: var(--color-paper);
+    width: 17px; height: 17px; border-radius: 50%;
+    font-size: 10px; font-family: var(--font-mono); line-height: 1;
+    margin-left: 4px;
+  }
+
+  /* MOBILE MENU TOGGLE */
+  .menu-toggle { display: none; background: none; border: none; padding: 6px; cursor: pointer; color: var(--color-obsidian-ink); }
+  .menu-toggle svg { display: block; width: 20px; height: 20px; }
+
+  /* MOBILE DRAWER */
+  .mobile-drawer {
+    position: fixed; top: 0; right: 0; width: min(82vw, 320px); height: 100%;
+    background: var(--color-paper); z-index: 200; transform: translateX(100%);
+    transition: transform 0.3s ease; display: flex; flex-direction: column;
+    padding: 24px; box-shadow: -1px 0 0 var(--color-bone);
+  }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-close { align-self: flex-end; background: none; border: none; font-size: 22px; line-height: 1; color: var(--color-obsidian-ink); cursor: pointer; padding: 6px; margin-bottom: 36px; }
+  .mobile-drawer a { font-size: 18px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; padding: 18px 0; border-bottom: 1px solid var(--color-bone); }
+  .mobile-drawer a:hover { color: var(--color-eucalyptus-mist); }
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(28,23,23,0.4); z-index: 199; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+  /* ── PAGE LAYOUT ── */
+  .cart-page {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 0;
+    min-height: 60vh;
+    align-items: start;
+  }
+
+  /* ── LEFT: CART ITEMS ── */
+  .cart-left {
+    border-right: 1px solid var(--color-bone);
+    padding: var(--spacing-60) var(--spacing-60) var(--spacing-90);
+  }
+  .cart-left h1 {
+    font-size: var(--text-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--spacing-36);
+    line-height: 1.1;
+  }
+
+  /* Empty state */
+  .cart-empty {
+    padding: var(--spacing-60) 0;
+    color: var(--color-eucalyptus-mist);
+  }
+  .cart-empty p { font-size: var(--text-body-lg); line-height: 1.65; margin-bottom: var(--spacing-24); }
+  .cart-empty a {
+    font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-bottom: 1px solid var(--color-obsidian-ink);
+    padding-bottom: 2px; color: var(--color-obsidian-ink);
+  }
+
+  /* Cart row */
+  .cart-items { display: flex; flex-direction: column; gap: 0; }
+  .cart-row {
+    display: grid;
+    grid-template-columns: 88px 1fr auto;
+    gap: var(--spacing-18);
+    align-items: start;
+    padding: var(--spacing-24) 0;
+    border-bottom: 1px solid var(--color-bone);
+  }
+  .cart-row:first-child { border-top: 1px solid var(--color-bone); }
+
+  .cart-thumb {
+    width: 88px;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .cart-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .cart-item-info { display: flex; flex-direction: column; gap: var(--spacing-6); padding-top: 2px; }
+  .cart-item-name { font-size: 13px; line-height: 1.4; }
+  .cart-item-variant { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--color-eucalyptus-mist); }
+  .cart-item-lead { font-size: var(--text-caption); color: var(--color-eucalyptus-mist); letter-spacing: 0.03em; }
+  .cart-item-remove {
+    margin-top: var(--spacing-12);
+    background: none; border: none; font-size: var(--text-caption);
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    color: var(--color-eucalyptus-mist); padding: 0; font-family: var(--font-main);
+    text-decoration: underline; text-underline-offset: 3px;
+    transition: color 0.2s;
+    align-self: flex-start;
+  }
+  .cart-item-remove:hover { color: var(--color-obsidian-ink); }
+
+  .cart-item-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-18); padding-top: 2px; }
+  .cart-item-price { font-size: 13px; white-space: nowrap; }
+
+  /* Qty stepper */
+  .qty-stepper { display: flex; align-items: center; gap: 0; border: 1px solid var(--color-bone); }
+  .qty-btn {
+    background: none; border: none; width: 30px; height: 30px;
+    cursor: pointer; font-size: 16px; line-height: 1; color: var(--color-obsidian-ink);
+    font-family: var(--font-main); transition: background 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: var(--color-bone); }
+  .qty-val { width: 32px; text-align: center; font-family: var(--font-mono); font-size: var(--text-caption); }
+
+  /* Cart footer */
+  .cart-footer {
+    padding-top: var(--spacing-24);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-18);
+  }
+  .cart-footer a {
+    font-size: var(--text-caption); letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; color: var(--color-eucalyptus-mist);
+  }
+  .cart-footer a:hover { color: var(--color-obsidian-ink); text-decoration: underline; }
+  .cart-subtotal-line {
+    font-size: var(--text-caption); letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--color-eucalyptus-mist);
+  }
+  .cart-subtotal-line strong { color: var(--color-obsidian-ink); font-weight: 400; }
+
+  /* ── RIGHT: ORDER SUMMARY ── */
+  .cart-right {
+    padding: var(--spacing-60) var(--spacing-36) var(--spacing-90);
+    position: sticky;
+    top: 73px;
+  }
+  .summary-title {
+    font-size: var(--text-caption); letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: var(--spacing-24); color: var(--color-eucalyptus-mist);
+  }
+
+  /* Shipping zones */
+  .shipping-section { margin-bottom: var(--spacing-24); }
+  .shipping-section label.zone-label {
+    font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase;
+    display: block; margin-bottom: var(--spacing-12); color: var(--color-eucalyptus-mist);
+  }
+  .zone-option {
+    display: flex; align-items: center; gap: var(--spacing-12);
+    padding: var(--spacing-12) 0;
+    border-bottom: 1px solid var(--color-bone);
+    cursor: pointer;
+  }
+  .zone-option:last-child { border-bottom: none; }
+  .zone-option input[type="radio"] { accent-color: var(--color-obsidian-ink); width: 14px; height: 14px; flex-shrink: 0; }
+  .zone-name { flex: 1; font-size: 13px; }
+  .zone-price { font-family: var(--font-mono); font-size: var(--text-caption); }
+
+  /* Totals */
+  .totals { margin-bottom: var(--spacing-24); }
+  .total-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: var(--spacing-12) 0;
+    border-bottom: 1px solid var(--color-bone);
+    font-size: 13px;
+  }
+  .total-row:last-child { border-bottom: none; }
+  .total-row.grand {
+    font-size: var(--text-body-lg); padding-top: var(--spacing-18);
+    border-top: 1px solid var(--color-obsidian-ink); border-bottom: none;
+  }
+  .total-label { color: var(--color-eucalyptus-mist); font-size: var(--text-caption); letter-spacing: 0.05em; text-transform: uppercase; }
+  .total-row.grand .total-label { color: var(--color-obsidian-ink); font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .total-val { font-family: var(--font-mono); }
+
+  /* Notes */
+  .notes-section { margin-bottom: var(--spacing-24); }
+  .notes-section label {
+    display: block; font-size: var(--text-caption); letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-eucalyptus-mist); margin-bottom: var(--spacing-12);
+  }
+  .notes-section textarea {
+    width: 100%; border: 1px solid var(--color-bone); background: var(--color-paper);
+    font-family: var(--font-main); font-size: 13px; line-height: 1.5;
+    padding: var(--spacing-12); resize: vertical; min-height: 72px; outline: none;
+    color: var(--color-obsidian-ink);
+    transition: border-color 0.2s;
+  }
+  .notes-section textarea:focus { border-color: var(--color-eucalyptus-mist); }
+  .notes-section textarea::placeholder { color: var(--color-eucalyptus-mist); }
+
+  /* CTAs */
+  .cta-group { display: flex; flex-direction: column; gap: var(--spacing-12); margin-bottom: var(--spacing-24); }
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: var(--spacing-18) var(--spacing-24);
+    background: var(--color-obsidian-ink); color: var(--color-paper);
+    border: 1px solid var(--color-obsidian-ink);
+    font-family: var(--font-main); font-size: var(--text-caption);
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; transition: background 0.2s, color 0.2s;
+  }
+  .btn-primary:hover { background: #342c2c; color: var(--color-paper); border-color: #342c2c; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-ghost {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: var(--spacing-18) var(--spacing-24);
+    background: transparent; color: var(--color-obsidian-ink);
+    border: 1px solid var(--color-bone);
+    font-family: var(--font-main); font-size: var(--text-caption);
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--color-obsidian-ink); color: var(--color-obsidian-ink); }
+  .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Storage note */
+  .storage-note {
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--color-eucalyptus-mist); text-align: center; line-height: 1.5;
+    padding-top: var(--spacing-12); border-top: 1px solid var(--color-bone);
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--color-paper); border-top: 1px solid var(--color-bone); padding: var(--spacing-60) var(--spacing-36) var(--spacing-36); display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--spacing-60); }
+  .footer-brand .logo { display: block; margin-bottom: var(--spacing-18); }
+  .footer-brand p { font-size: var(--text-caption); line-height: 1.65; color: #6a6060; max-width: 240px; }
+  .footer-col h5 { font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--spacing-18); }
+  .footer-col a { display: block; font-size: var(--text-caption); text-decoration: none; margin-bottom: var(--spacing-12); color: #4a4040; }
+  .footer-col a:hover { color: var(--color-obsidian-ink); text-decoration: underline; }
+  .footer-bottom { padding: var(--spacing-24) var(--spacing-36); border-top: 1px solid var(--color-bone); display: flex; justify-content: space-between; font-size: var(--text-caption); color: #8a8080; }
+
+  /* ── PRINT INVOICE STYLES ── */
+  @media print {
+    .announcement, header, .cart-right, footer, .footer-bottom, .cart-item-remove,
+    .qty-btn, .cart-footer { display: none !important; }
+    .cart-page { display: block; }
+    .cart-left { border: none; padding: 0; }
+    body { font-size: 12px; }
+    .cart-left h1 { font-size: 22px; margin-bottom: 16px; }
+    .invoice-print-header { display: block !important; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #1c1717; }
+    .cart-row { page-break-inside: avoid; }
+    .print-summary { display: block !important; margin-top: 24px; padding-top: 16px; border-top: 2px solid #1c1717; }
+  }
+  .invoice-print-header { display: none; }
+  .print-summary { display: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .cart-page { grid-template-columns: 1fr 340px; }
+    .cart-left { padding: var(--spacing-36) var(--spacing-36) var(--spacing-60); }
+  }
+  @media (max-width: 768px) {
+    .cart-page { grid-template-columns: 1fr; }
+    .cart-left { border-right: none; padding: var(--spacing-36) var(--spacing-24) var(--spacing-60); }
+    .cart-right { padding: var(--spacing-36) var(--spacing-24) var(--spacing-60); position: static; border-top: 1px solid var(--color-bone); }
+    header { padding: var(--spacing-12) var(--spacing-18); }
+    nav, .header-utils { display: none; }
+    .menu-toggle { display: block; }
+    footer { grid-template-columns: 1fr 1fr; gap: var(--spacing-36); padding: var(--spacing-36) var(--spacing-24); }
+    .cart-row { grid-template-columns: 72px 1fr auto; }
+    .cart-thumb { width: 72px; }
+  }
+  @media (max-width: 480px) {
+    .cart-left h1 { font-size: 24px; }
+    .cart-row { grid-template-columns: 64px 1fr; }
+    .cart-item-right { display: none; }
+    .cart-item-info { gap: var(--spacing-12); }
+    .cart-price-mobile { display: flex !important; align-items: center; justify-content: space-between; margin-top: var(--spacing-6); }
+  }
+  .cart-price-mobile { display: none; }
+
+  @media (max-width: 480px) {
+    footer { grid-template-columns: 1fr; gap: var(--spacing-24, 24px); padding: var(--spacing-36, 36px) var(--spacing-18, 18px); } .footer-bottom { flex-direction: column; gap: 6px; text-align: center; padding: var(--spacing-18, 18px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  <span>New collection</span>
+  Made by hand in Sumba, Indonesia
+  <span>Ships worldwide</span>
+</div>
+
+<header>
+  <a href="/" class="logo">Wungu</a>
+  <nav>
+    <a href="/shop/">Shop</a>
+    <a href="/about/">About</a>
+    <a href="/process/">Process</a>
+  </nav>
+  <div class="header-utils">
+    <a href="/faq/">FAQ</a>
+    <a href="/about/#contact">Inquire</a>
+    <a href="/cart/" class="active">Cart <span class="cart-count" id="cartCountBadge">0</span></a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<nav class="mobile-drawer" id="mobileDrawer">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="/">Home</a>
+  <a href="/shop/">Shop</a>
+  <a href="/about/">About</a>
+  <a href="/about/#contact">Contact</a>
+</nav>
+
+<!-- ── INVOICE PRINT HEADER (hidden on screen, visible on print) ── -->
+<div class="invoice-print-header">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+    <div>
+      <div style="font-size:22px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px;">Wungu</div>
+      <div style="font-size:11px;line-height:1.7;color:#6a6060;">
+        Waingapu, Sumba, Nusa Tenggara Timur<br>
+        Indonesia<br>
+        hello@sumbafurniture.com · sumbafurniture.com
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Invoice</div>
+      <div id="invoiceNumber" style="font-family:monospace;font-size:13px;"></div>
+      <div id="invoiceDate" style="font-size:11px;color:#6a6060;margin-top:4px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CART PAGE GRID ── -->
+<div class="cart-page">
+
+  <!-- LEFT: ITEMS -->
+  <div class="cart-left">
+    <h1>Your Cart</h1>
+
+    <!-- Empty state (shown when cart is empty) -->
+    <div class="cart-empty" id="cartEmpty" style="display:none;">
+      <p>Your cart is empty.</p>
+      <a href="/shop/">Browse the collection →</a>
+    </div>
+
+    <!-- Cart items list -->
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <a href="/shop/">← Continue shopping</a>
+      <div class="cart-subtotal-line">
+        <span>Subtotal: </span>
+        <strong id="footerSubtotal">IDR 0</strong>
+      </div>
+    </div>
+
+    <!-- Print-only summary section -->
+    <div class="print-summary" id="printSummary"></div>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="cart-right">
+    <div class="summary-title">Order Summary</div>
+
+    <!-- Shipping zone -->
+    <div class="shipping-section">
+      <label class="zone-label">Shipping Destination</label>
+
+      <label class="zone-option">
+        <input type="radio" name="shippingZone" value="0" checked onchange="updateTotals()">
+        <span class="zone-name">Pickup / TBD</span>
+        <span class="zone-price">—</span>
+      </label>
+      <label class="zone-option">
+        <input type="radio" name="shippingZone" value="150000" onchange="updateTotals()">
+        <span class="zone-name">Jabodetabek</span>
+        <span class="zone-price">IDR 150.000</span>
+      </label>
+      <label class="zone-option">
+        <input type="radio" name="shippingZone" value="250000" onchange="updateTotals()">
+        <span class="zone-name">Pulau Jawa</span>
+        <span class="zone-price">IDR 250.000</span>
+      </label>
+      <label class="zone-option">
+        <input type="radio" name="shippingZone" value="400000" onchange="updateTotals()">
+        <span class="zone-name">Luar Jawa</span>
+        <span class="zone-price">IDR 400.000</span>
+      </label>
+      <label class="zone-option">
+        <input type="radio" name="shippingZone" value="-1" onchange="updateTotals()">
+        <span class="zone-name">International</span>
+        <span class="zone-price">By quote</span>
+      </label>
+    </div>
+
+    <!-- Totals -->
+    <div class="totals">
+      <div class="total-row">
+        <span class="total-label">Subtotal</span>
+        <span class="total-val" id="totalSubtotal">IDR 0</span>
+      </div>
+      <div class="total-row">
+        <span class="total-label">Deposit (50%)</span>
+        <span class="total-val" id="totalDeposit">IDR 0</span>
+      </div>
+      <div class="total-row">
+        <span class="total-label">Shipping</span>
+        <span class="total-val" id="totalShipping">—</span>
+      </div>
+      <div class="total-row grand">
+        <span class="total-label">Total</span>
+        <span class="total-val" id="totalGrand">IDR 0</span>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes-section">
+      <label for="orderNotes">Notes / Custom request</label>
+      <textarea id="orderNotes" placeholder="Custom dimensions, timber preference, delivery date, or anything else…" rows="3"></textarea>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="cta-group">
+      <button class="btn-primary" id="btnWhatsApp" onclick="sendWhatsApp()" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </button>
+      <button class="btn-ghost" id="btnInvoice" onclick="printInvoice()" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4M12 16l-4-4M12 16l4-4"/><path d="M4 20h16"/></svg>
+        Download Invoice (PDF)
+      </button>
+    </div>
+
+    <div class="storage-note">
+      Cart saved on this device until you clear it
+    </div>
+
+  </div>
+</div>
+
+<hr style="border:none;border-top:1px solid var(--color-bone);margin:0;">
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="/" class="logo">Wungu</a>
+    <p>Handmade furniture from Sumba, Indonesia. Each piece made to order in our Waingapu workshop.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Shop</h5>
+    <a href="/shop/#seating">Seating</a>
+    <a href="/shop/#tables">Tables</a>
+    <a href="/shop/#storage">Storage</a>
+    <a href="/shop/#custom">Custom Orders</a>
+  </div>
+  <div class="footer-col">
+    <h5>Studio</h5>
+    <a href="/about/">About Wungu</a>
+    <a href="/process/">Process</a>
+    <a href="/ikat-weaving/">Ikat Weaving</a>
+    <a href="/about/#contact">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h5>Info</h5>
+    <a href="/wood-care/">Wood Care</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/about/#shipping">Shipping</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Wungu Studio, Waingapu, Sumba</span>
+  <span>Made by hand. Not at scale.</span>
+</div>
+
+<script>
+/* ─────────────────────────────────────────
+   CART ENGINE
+   Stored in localStorage as JSON array:
+   [{ id, name, variant, priceIDR, qty, img, slug, lead }, ...]
+───────────────────────────────────────── */
+
+const WA_NUMBER = '6281234567890'; // ← update with real WhatsApp number
+
+function getCart() {
+  try { return JSON.parse(localStorage.getItem('wungu_cart') || '[]'); }
+  catch { return []; }
+}
+
+function saveCart(cart) {
+  try { localStorage.setItem('wungu_cart', JSON.stringify(cart)); }
+  catch {}
+}
+
+function updateQty(id, delta) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(cart);
+  renderCart();
+}
+
+function removeItem(id) {
+  let cart = getCart().filter(i => i.id !== id);
+  saveCart(cart);
+  renderCart();
+}
+
+function formatIDR(num) {
+  return 'IDR ' + num.toLocaleString('id-ID');
+}
+
+function getShipping() {
+  const sel = document.querySelector('input[name="shippingZone"]:checked');
+  return sel ? parseInt(sel.value) : 0;
+}
+
+function updateTotals() {
+  const cart = getCart();
+  const subtotal = cart.reduce((s, i) => s + i.priceIDR * i.qty, 0);
+  const deposit = Math.ceil(subtotal * 0.5);
+  const shipping = getShipping();
+  const hasItems = cart.length > 0;
+  const intl = shipping === -1;
+
+  document.getElementById('totalSubtotal').textContent = formatIDR(subtotal);
+  document.getElementById('totalDeposit').textContent = formatIDR(deposit);
+  document.getElementById('totalShipping').textContent = intl ? 'By quote' : (shipping === 0 ? '—' : formatIDR(shipping));
+  document.getElementById('totalGrand').textContent = intl
+    ? formatIDR(subtotal) + ' + shipping'
+    : formatIDR(subtotal + (shipping > 0 ? shipping : 0));
+
+  document.getElementById('footerSubtotal').textContent = formatIDR(subtotal);
+
+  const disableBtn = !hasItems;
+  document.getElementById('btnWhatsApp').disabled = disableBtn;
+  document.getElementById('btnInvoice').disabled = disableBtn;
+
+  // Update global badge
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.querySelectorAll('.cart-count, #cartCountBadge').forEach(el => {
+    el.textContent = total;
+    el.style.display = total > 0 ? 'inline-flex' : 'none';
+  });
+}
+
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    footer.style.display = 'none';
+    updateTotals();
+    return;
+  }
+
+  empty.style.display = 'none';
+  footer.style.display = 'flex';
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-row" id="row-${item.id}">
+      <a href="/shop/${item.slug}/" class="cart-thumb">
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+      </a>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        ${item.variant ? `<div class="cart-item-variant">${item.variant}</div>` : ''}
+        <div class="cart-item-lead">${item.lead || '4–8 wk lead time'}</div>
+        <!-- Mobile price row -->
+        <div class="cart-price-mobile">
+          <div class="qty-stepper">
+            <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${item.id}', +1)">+</button>
+          </div>
+          <div class="cart-item-price">${formatIDR(item.priceIDR * item.qty)}</div>
+        </div>
+        <button class="cart-item-remove" onclick="removeItem('${item.id}')">Remove</button>
+      </div>
+      <div class="cart-item-right">
+        <div class="cart-item-price">${formatIDR(item.priceIDR * item.qty)}</div>
+        <div class="qty-stepper">
+          <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty('${item.id}', +1)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  updateTotals();
+}
+
+/* ── WhatsApp order message ── */
+function sendWhatsApp() {
+  const cart = getCart();
+  if (!cart.length) return;
+  const notes = document.getElementById('orderNotes').value.trim();
+  const shipping = getShipping();
+  const shippingLabels = { '0': 'Pickup / TBD', '150000': 'Jabodetabek', '250000': 'Pulau Jawa', '400000': 'Luar Jawa', '-1': 'International' };
+  const shippingLabel = shippingLabels[String(shipping)] || 'TBD';
+  const subtotal = cart.reduce((s, i) => s + i.priceIDR * i.qty, 0);
+
+  let msg = `Halo Wungu,\n\nSaya ingin memesan:\n\n`;
+  cart.forEach(item => {
+    msg += `• ${item.name}`;
+    if (item.variant) msg += ` (${item.variant})`;
+    msg += ` × ${item.qty} — ${formatIDR(item.priceIDR * item.qty)}\n`;
+  });
+  msg += `\n`;
+  msg += `Subtotal: ${formatIDR(subtotal)}\n`;
+  msg += `Deposit (50%): ${formatIDR(Math.ceil(subtotal * 0.5))}\n`;
+  msg += `Shipping: ${shippingLabel}${shipping > 0 ? ' — ' + formatIDR(shipping) : ''}\n`;
+  if (notes) msg += `\nCatatan: ${notes}\n`;
+  msg += `\nMohon konfirmasi ketersediaan dan detail pembayaran. Terima kasih!`;
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* ── PDF Invoice via browser print ── */
+function printInvoice() {
+  const cart = getCart();
+  if (!cart.length) return;
+  const notes = document.getElementById('orderNotes').value.trim();
+  const shipping = getShipping();
+  const subtotal = cart.reduce((s, i) => s + i.priceIDR * i.qty, 0);
+  const shippingLabels = { '0': 'Pickup / TBD', '150000': 'Jabodetabek', '250000': 'Pulau Jawa', '400000': 'Luar Jawa', '-1': 'International' };
+  const shippingLabel = shippingLabels[String(shipping)] || '—';
+
+  // Generate invoice number & date
+  const now = new Date();
+  const invoiceNo = 'WNG-' + now.getFullYear().toString().slice(-2) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + Math.floor(Math.random()*9000+1000);
+  const dateStr = now.toLocaleDateString('id-ID', { year:'numeric', month:'long', day:'numeric' });
+
+  document.getElementById('invoiceNumber').textContent = invoiceNo;
+  document.getElementById('invoiceDate').textContent = dateStr;
+
+  // Build print-only summary
+  let printHTML = `<div style="margin-top:24px;">`;
+  printHTML += `<table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;">`;
+  printHTML += `<thead><tr style="border-bottom:1px solid #1c1717;">
+    <th style="text-align:left;padding:8px 0;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;">Item</th>
+    <th style="text-align:center;padding:8px 0;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;">Qty</th>
+    <th style="text-align:right;padding:8px 0;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;">Price</th>
+    <th style="text-align:right;padding:8px 0;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;">Total</th>
+  </tr></thead><tbody>`;
+  cart.forEach(item => {
+    printHTML += `<tr style="border-bottom:1px solid #f0f0f0;">
+      <td style="padding:10px 0;">${item.name}${item.variant ? '<br><small style="color:#a9aea9;">' + item.variant + '</small>' : ''}</td>
+      <td style="text-align:center;padding:10px 0;">${item.qty}</td>
+      <td style="text-align:right;padding:10px 0;font-family:monospace;">${formatIDR(item.priceIDR)}</td>
+      <td style="text-align:right;padding:10px 0;font-family:monospace;">${formatIDR(item.priceIDR * item.qty)}</td>
+    </tr>`;
+  });
+  printHTML += `</tbody></table>`;
+  printHTML += `<div style="margin-left:auto;max-width:220px;">`;
+  printHTML += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:11px;"><span style="text-transform:uppercase;letter-spacing:0.05em;color:#a9aea9;">Subtotal</span><span style="font-family:monospace;">${formatIDR(subtotal)}</span></div>`;
+  printHTML += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:11px;"><span style="text-transform:uppercase;letter-spacing:0.05em;color:#a9aea9;">Deposit (50%)</span><span style="font-family:monospace;">${formatIDR(Math.ceil(subtotal * 0.5))}</span></div>`;
+  printHTML += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:11px;"><span style="text-transform:uppercase;letter-spacing:0.05em;color:#a9aea9;">Shipping</span><span style="font-family:monospace;">${shippingLabel}</span></div>`;
+  printHTML += `<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #1c1717;font-size:13px;"><span>Total</span><span style="font-family:monospace;">${formatIDR(subtotal + (shipping > 0 ? shipping : 0))}</span></div>`;
+  printHTML += `</div>`;
+  if (notes) printHTML += `<div style="margin-top:16px;padding:12px;border:1px solid #f0f0f0;font-size:11px;"><strong style="text-transform:uppercase;letter-spacing:0.06em;">Notes:</strong><br>${notes}</div>`;
+  printHTML += `<div style="margin-top:24px;font-size:10px;color:#a9aea9;line-height:1.7;">A 50% deposit is required to begin production. Remaining balance due before dispatch.<br>Lead time 4–8 weeks from deposit. Custom pieces may vary. All prices in IDR.</div>`;
+  printHTML += `</div>`;
+  document.getElementById('printSummary').innerHTML = printHTML;
+
+  window.print();
+}
+
+/* ── Mobile drawer ── */
+const menuToggle = document.getElementById('menuToggle');
+const drawer = document.getElementById('mobileDrawer');
+const overlay = document.getElementById('drawerOverlay');
+const drawerClose = document.getElementById('drawerClose');
+function openDrawer() { drawer.classList.add('open'); overlay.classList.add('open'); }
+function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+menuToggle?.addEventListener('click', openDrawer);
+drawerClose?.addEventListener('click', closeDrawer);
+overlay?.addEventListener('click', closeDrawer);
+
+/* ── Init ── */
+renderCart();
+</script>
+
+</body>
+</html>

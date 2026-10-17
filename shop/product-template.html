@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Title, meta, canonical, OG, JSON-LD are all written by the script below -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   PRODUCT DATA — edit only this block for each new product
+   ============================================================ */
+const PRODUCT = {
+
+  /* URL slug — must match the folder name: /shop/[slug]/ */
+  slug: "waikabubak-chair",
+
+  /* Page head */
+  name:        "Waikabubak Chair",
+  category:    "Seating",          /* Seating | Tables | Storage | Outdoor */
+  subtitle:    "Hand-lashed teak frame · ikat-woven seat",
+  description: "Hand-lashed teak frame armchair with ikat-woven seat. Made to order in Waingapu, Sumba. 6–7 week lead time. Ships worldwide.",
+
+  /* Pricing */
+  priceIDR:  "6.500.000",
+  priceUSD:  "400",
+  priceSGD:  "540",
+  priceEUR:  "370",
+
+  /* Specs — all shown in the info panel table */
+  specs: [
+    { label: "Material",    value: "Teak / Sumba ikat weave" },
+    { label: "Finish",      value: "Linseed oil" },
+    { label: "Dimensions",  value: "W 62 × D 68 × H 82 cm" },
+    { label: "Seat height", value: "44 cm" },
+    { label: "Weight",      value: "9 kg" },
+    { label: "Lead time",   value: "6–7 weeks" }
+  ],
+
+  /* Variant pills — leave empty array [] if no variants */
+  variantLabel: "Ikat pattern",
+  variants: [
+    { label: "Indigo (default)", default: true },
+    { label: "Natural / undyed", default: false },
+    { label: "Discuss with us",  default: false }
+  ],
+  variantNote: "No two panels are identical — exact motif varies per weave",
+
+  /* Gallery — first image is the main hero */
+  images: [
+    { src: "https://placehold.co/600x800/b8aa90/3a2810?text=Waikabubak+Chair", thumb: "https://placehold.co/150x150/b8aa90/3a2810?text=3%2F4",  alt: "Waikabubak Chair — 3/4 view",      thumbLabel: "3/4" },
+    { src: "https://placehold.co/600x800/c8baa8/3a2810?text=Side+Profile",     thumb: "https://placehold.co/150x150/c8baa8/3a2810?text=Side",     alt: "Waikabubak Chair — side profile",  thumbLabel: "Side" },
+    { src: "https://placehold.co/600x800/e8d8b0/5a3810?text=Ikat+Seat",        thumb: "https://placehold.co/150x150/e8d8b0/5a3810?text=Ikat",     alt: "Waikabubak Chair — ikat seat",     thumbLabel: "Ikat" },
+    { src: "https://placehold.co/600x800/3a2810/c8b89a?text=Joint+Detail",     thumb: "https://placehold.co/150x150/3a2810/c8b89a?text=Joint",    alt: "Waikabubak Chair — joint detail",  thumbLabel: "Joint" }
+  ],
+
+  /* Description tab — two columns, each with a heading + paragraphs */
+  descriptionCols: [
+    {
+      heading: "About this piece",
+      paragraphs: [
+        "The Waikabubak Chair takes its name from the highland capital of West Sumba. The frame is hand-lashed teak — no screws, no mechanical fixings — joined using mortise-and-tenon at the structural nodes and bound with rattan cord at the junctions where the back posts meet the seat rails.",
+        "The seat is a single ikat-woven panel commissioned from Marta Lende Hamu and her family in Rende village. Each panel takes one to three weeks on a traditional backstrap loom. No two are the same."
+      ]
+    },
+    {
+      heading: "Made for",
+      paragraphs: [
+        "A reading corner, a bedroom accent chair, a single seat at a writing table. The proportions are generous without being wide — it will sit in a 70 cm clearance.",
+        "Weight capacity 120 kg. Designed for interior use; suitable for covered outdoor spaces in dry seasons."
+      ]
+    }
+  ],
+
+  /* Dimensions tab */
+  dimensionImg: "https://placehold.co/480x340/f0f0f0/a9aea9?text=Technical+dimension+drawing",
+  dimensionImgAlt: "Waikabubak Chair — technical dimensions",
+  dimensions: [
+    { label: "Width",        value: "62 cm" },
+    { label: "Depth",        value: "68 cm" },
+    { label: "Total height", value: "82 cm" },
+    { label: "Seat height",  value: "44 cm" },
+    { label: "Arm height",   value: "64 cm" },
+    { label: "Seat depth",   value: "50 cm" },
+    { label: "Seat width",   value: "52 cm" },
+    { label: "Weight",       value: "9 kg" },
+    { label: "Capacity",     value: "120 kg" },
+    { label: "Custom dims",  value: "On request" }
+  ],
+
+  /* Materials & Care tab — 2×2 grid, up to 4 items */
+  care: [
+    { heading: "Frame — Teak",    body: "Tectona grandis from certified Sumba forestry within 80 km of the workshop. Dense, naturally oil-rich, and stable across the humidity range of a tropical climate. Finished in raw linseed oil, applied twice before delivery." },
+    { heading: "Seat — Sumba Ikat", body: "Hand-dyed cotton thread in natural indigo, woven on a backstrap loom by Marta Lende Hamu's family in Rende. Lashed to the seat rail without adhesives. If a panel is damaged it can be replaced — write to us." },
+    { heading: "Frame care",      body: "Re-oil the teak frame once or twice per year using raw linseed oil or tung oil — 20 minutes per chair, left overnight to absorb. Avoid silicone-based polish and ammonia cleaners. See full wood care guide." },
+    { heading: "Seat care",       body: "Brush the ikat seat with a dry or slightly damp cloth. Avoid prolonged direct sunlight, which fades natural indigo over years. Do not machine wash. Spot clean with cold water only." }
+  ],
+
+  /* Related products — up to 3 */
+  related: [
+    { name: "Lewa Bench",        subtitle: "Suar wood · ikat seat",       price: "4.800.000", slug: "lewa-bench",        img: "https://placehold.co/600x800/e2d8c8/5a4830?text=Lewa+Bench" },
+    { name: "Anakalang Chair",   subtitle: "Reclined ebony · loose cushion", price: "8.200.000", slug: "anakalang-chair",  img: "https://placehold.co/600x800/2a2218/c8b89a?text=Anakalang+Chair" },
+    { name: "Rende Side Table",  subtitle: "Ebony turned base",            price: "3.200.000", slug: "rende-table",       img: "https://placehold.co/600x800/2a2218/c8b89a?text=Rende+Table" }
+  ]
+};
+/* ============================================================
+   END OF PRODUCT DATA — do not edit below this line
+   ============================================================ */
+</script>
+
+<style>
+  :root {
+    --color-obsidian-ink: #1c1717;
+    --color-paper: #ffffff;
+    --color-bone: #f0f0f0;
+    --color-eucalyptus-mist: #a9aea9;
+    --font-main: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --text-caption: 11px;
+    --text-body: 13px;
+    --text-body-lg: 14px;
+    --spacing-6: 6px; --spacing-12: 12px; --spacing-18: 18px;
+    --spacing-24: 24px; --spacing-36: 36px; --spacing-60: 60px;
+    --spacing-90: 90px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-main); font-weight: 400; background: var(--color-paper); color: var(--color-obsidian-ink); font-size: var(--text-body); line-height: 1.45; letter-spacing: 0.21px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--color-obsidian-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 0.2s; }
+  a:hover { color: var(--color-eucalyptus-mist); }
+  hr.divider { border: none; border-top: 1px solid var(--color-bone); }
+
+  /* ANNOUNCEMENT */
+  .announcement { background: var(--color-eucalyptus-mist); color: var(--color-obsidian-ink); font-size: var(--text-caption); letter-spacing: 0.05em; text-transform: uppercase; text-align: center; padding: 10px var(--spacing-24); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px var(--spacing-36); }
+  .announcement span { opacity: 0.7; }
+
+  /* HEADER */
+  header { background: var(--color-paper); border-bottom: 1px solid var(--color-bone); padding: var(--spacing-18) var(--spacing-36); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--color-obsidian-ink); }
+  nav { display: flex; gap: var(--spacing-36); }
+  nav a { font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  nav a.active, nav a:hover { text-decoration: underline; }
+  .header-utils { display: flex; gap: var(--spacing-24); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; }
+  .header-utils a { text-decoration: none; }
+  .header-utils a:hover { text-decoration: underline; }
+  .menu-toggle { display: none; background: none; border: none; padding: 6px; cursor: pointer; color: var(--color-obsidian-ink); }
+  .menu-toggle svg { display: block; width: 20px; height: 20px; }
+
+  /* DRAWER */
+  .mobile-drawer { position: fixed; top: 0; right: 0; width: min(82vw, 320px); height: 100%; background: var(--color-paper); z-index: 200; transform: translateX(100%); transition: transform 0.3s ease; display: flex; flex-direction: column; padding: var(--spacing-24); box-shadow: -1px 0 0 var(--color-bone); }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-close { align-self: flex-end; background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; padding: 6px; margin-bottom: var(--spacing-36); color: var(--color-obsidian-ink); }
+  .mobile-drawer a { font-size: 18px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; padding: var(--spacing-18) 0; border-bottom: 1px solid var(--color-bone); }
+  .mobile-drawer a:hover { color: var(--color-eucalyptus-mist); }
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(28,23,23,0.4); z-index: 199; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+  /* BREADCRUMB */
+  .breadcrumb { padding: 14px var(--spacing-36); font-size: var(--text-caption); color: var(--color-eucalyptus-mist); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--color-bone); }
+  .breadcrumb a { text-decoration: none; color: var(--color-eucalyptus-mist); }
+  .breadcrumb a:hover { color: var(--color-obsidian-ink); }
+  .breadcrumb span { color: var(--color-obsidian-ink); }
+
+  /* PRODUCT LAYOUT */
+  .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-bone); }
+
+  /* GALLERY */
+  .gallery { background: var(--color-paper); padding: var(--spacing-36); display: flex; flex-direction: column; gap: var(--spacing-12); position: sticky; top: 55px; align-self: start; }
+  .gallery-main { width: 100%; aspect-ratio: 3/4; overflow: hidden; border: 1px solid var(--color-bone); }
+  .gallery-main img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s; }
+  .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-6); }
+  .gallery-thumb { aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--color-bone); cursor: pointer; opacity: 0.55; transition: opacity 0.2s, border-color 0.2s; }
+  .gallery-thumb:hover { opacity: 0.85; }
+  .gallery-thumb.active { opacity: 1; border-color: var(--color-obsidian-ink); }
+  .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* INFO PANEL */
+  .product-info-panel { background: var(--color-paper); padding: var(--spacing-60); display: flex; flex-direction: column; gap: var(--spacing-24); }
+  .product-page-cat { font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-eucalyptus-mist); }
+  .product-page-name { font-size: clamp(22px, 2.5vw, 36px); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
+  .product-page-sub { font-size: var(--text-body-lg); color: #4a4040; }
+  .product-page-price { font-size: 20px; }
+  .product-page-approx { font-size: var(--text-caption); color: var(--color-eucalyptus-mist); margin-top: 4px; }
+
+  .spec-table { width: 100%; border-collapse: collapse; }
+  .spec-table tr { border-bottom: 1px solid var(--color-bone); }
+  .spec-table td { padding: 8px 0; font-size: var(--text-caption); vertical-align: top; }
+  .spec-table td:first-child { color: var(--color-eucalyptus-mist); text-transform: uppercase; letter-spacing: 0.06em; width: 40%; }
+  .spec-table td:last-child { font-family: var(--font-mono); font-size: 11px; }
+
+  .option-group { display: flex; flex-direction: column; gap: var(--spacing-6); }
+  .option-label { font-size: var(--text-caption); text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-eucalyptus-mist); }
+  .option-pills { display: flex; gap: var(--spacing-6); flex-wrap: wrap; }
+  .option-pill { font-size: var(--text-caption); padding: 5px 12px; border: 1px solid var(--color-bone); cursor: pointer; transition: border-color 0.2s; background: none; font-family: var(--font-main); }
+  .option-pill:hover { border-color: var(--color-eucalyptus-mist); }
+  .option-pill.active { border-color: var(--color-obsidian-ink); }
+  .option-note { font-size: 11px; color: var(--color-eucalyptus-mist); margin-top: 4px; }
+
+  .cta-stack { display: flex; flex-direction: column; gap: var(--spacing-6); }
+  .btn-primary { display: block; background: var(--color-obsidian-ink); color: var(--color-paper); text-align: center; text-decoration: none; padding: 14px; font-size: var(--text-caption); letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
+  .btn-primary:hover { background: #3a3030; color: var(--color-paper); }
+  .btn-secondary { display: block; background: transparent; color: var(--color-obsidian-ink); text-align: center; text-decoration: none; padding: 13px; font-size: var(--text-caption); letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--color-bone); transition: border-color 0.2s; }
+  .btn-secondary:hover { border-color: var(--color-obsidian-ink); color: var(--color-obsidian-ink); }
+
+  .order-note { font-size: var(--text-caption); color: var(--color-eucalyptus-mist); line-height: 1.65; }
+  .order-note a { color: var(--color-eucalyptus-mist); }
+
+  /* TABS */
+  .details-section { padding: var(--spacing-60) var(--spacing-36); border-bottom: 1px solid var(--color-bone); }
+  .details-tabs { display: flex; border-bottom: 1px solid var(--color-bone); margin-bottom: var(--spacing-36); }
+  .dtab { font-size: var(--text-caption); letter-spacing: 0.07em; text-transform: uppercase; padding: 10px 20px; cursor: pointer; color: var(--color-eucalyptus-mist); border: none; border-bottom: 2px solid transparent; background: none; font-family: var(--font-main); transition: color 0.2s; }
+  .dtab.active { color: var(--color-obsidian-ink); border-bottom-color: var(--color-obsidian-ink); }
+  .dtab:hover { color: var(--color-obsidian-ink); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .details-2up { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-60); }
+  .details-2up h3 { font-size: var(--text-body-lg); font-weight: 400; margin-bottom: var(--spacing-18); }
+  .details-2up p { font-size: var(--text-body-lg); color: #4a4040; line-height: 1.75; margin-bottom: var(--spacing-18); }
+  .details-2up p:last-child { margin-bottom: 0; }
+
+  .dim-diagram { background: var(--color-bone); display: flex; align-items: center; justify-content: center; }
+  .dim-diagram img { width: 100%; display: block; }
+  .dim-list { display: flex; flex-direction: column; gap: 0; justify-content: center; }
+  .dim-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-bone); font-size: var(--text-body-lg); }
+  .dim-row:last-child { border-bottom: none; }
+  .dim-row span:first-child { color: #4a4040; }
+  .dim-row span:last-child { font-family: var(--font-mono); font-size: 13px; }
+  .dim-note { font-size: 11px; color: var(--color-eucalyptus-mist); margin-top: var(--spacing-18); line-height: 1.6; }
+
+  .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-36); }
+  .care-item h4 { font-size: var(--text-caption); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: var(--spacing-12); }
+  .care-item p { font-size: var(--text-body-lg); color: #4a4040; line-height: 1.7; }
+
+  /* RELATED */
+  .related-section { padding: var(--spacing-60) var(--spacing-36) var(--spacing-90); }
+  .related-label { font-size: var(--text-caption); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-eucalyptus-mist); margin-bottom: var(--spacing-24); }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-bone); }
+  .related-card { background: var(--color-paper); text-decoration: none; color: inherit; display: block; }
+  .related-card:hover { color: inherit; }
+  .related-img { aspect-ratio: 3/4; overflow: hidden; }
+  .related-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .related-card:hover .related-img img { transform: scale(1.03); }
+  .related-meta { padding: var(--spacing-12); }
+  .related-name { font-size: var(--text-caption); margin-bottom: 4px; }
+  .related-sub { font-size: 11px; color: var(--color-eucalyptus-mist); margin-bottom: 4px; }
+  .related-price { font-family: var(--font-mono); font-size: 11px; color: var(--color-eucalyptus-mist); }
+
+  /* FOOTER */
+  footer { background: var(--color-paper); border-top: 1px solid var(--color-bone); padding: var(--spacing-60) var(--spacing-36) var(--spacing-36); display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--spacing-60); }
+  .footer-brand .logo { display: block; margin-bottom: var(--spacing-18); }
+  .footer-brand p { font-size: var(--text-caption); line-height: 1.65; color: #6a6060; max-width: 240px; }
+  .footer-col h5 { font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--spacing-18); }
+  .footer-col a { display: block; font-size: var(--text-caption); text-decoration: none; margin-bottom: var(--spacing-12); color: #4a4040; }
+  .footer-col a:hover { color: var(--color-obsidian-ink); text-decoration: underline; }
+  .footer-bottom { padding: var(--spacing-24) var(--spacing-36); border-top: 1px solid var(--color-bone); display: flex; justify-content: space-between; font-size: var(--text-caption); color: #8a8080; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .product-layout { grid-template-columns: 1fr; }
+    .gallery { position: static; padding: var(--spacing-24) var(--spacing-24) 0; }
+    .product-info-panel { padding: var(--spacing-36) var(--spacing-24); }
+    .details-section { padding: var(--spacing-36) var(--spacing-24); }
+    .related-section { padding: var(--spacing-36) var(--spacing-24) var(--spacing-60); }
+    .details-2up { grid-template-columns: 1fr; gap: var(--spacing-24); }
+    .care-grid { grid-template-columns: 1fr; gap: var(--spacing-24); }
+    .related-grid { grid-template-columns: 1fr 1fr; }
+    .breadcrumb { padding: 10px var(--spacing-18); }
+    footer { grid-template-columns: 1fr 1fr; gap: var(--spacing-36); padding: var(--spacing-36) var(--spacing-24); }
+    nav, .header-utils { display: none; }
+    .menu-toggle { display: block; }
+  }
+  @media (max-width: 480px) {
+    .related-grid { grid-template-columns: 1fr; }
+    .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    footer { grid-template-columns: 1fr; gap: var(--spacing-24, 24px); padding: var(--spacing-36, 36px) var(--spacing-18, 18px); } .footer-bottom { flex-direction: column; gap: 6px; text-align: center; padding: var(--spacing-18, 18px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  <span>New collection</span>
+  Made by hand in Sumba, Indonesia
+  <span>Ships worldwide</span>
+</div>
+
+<header>
+  <a href="/" class="logo">Wungu</a>
+  <nav>
+    <a href="/shop/" class="active">Shop</a>
+    <a href="/about/">About</a>
+    <a href="/process/">Process</a>
+  </nav>
+  <div class="header-utils">
+    <a href="/faq/">FAQ</a>
+    <a href="/about/#contact">Inquire</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<nav class="mobile-drawer" id="mobileDrawer">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="/">Home</a>
+  <a href="/shop/">Shop</a>
+  <a href="/about/">About</a>
+  <a href="/about/#contact">Contact</a>
+</nav>
+
+<!-- all content below is injected by the render() function -->
+<nav class="breadcrumb" id="breadcrumb" aria-label="breadcrumb"></nav>
+
+<div class="product-layout">
+  <div class="gallery" id="gallery"></div>
+  <div class="product-info-panel" id="infoPanel"></div>
+</div>
+
+<div class="details-section">
+  <div class="details-tabs" id="detailsTabs"></div>
+  <div id="tabContent"></div>
+</div>
+
+<div class="related-section" id="relatedSection"></div>
+
+<footer>
+  <div class="footer-brand">
+    <a href="/" class="logo">Wungu</a>
+    <p>Handmade furniture from Sumba, Indonesia. Each piece made to order in our Waingapu workshop.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Shop</h5>
+    <a href="/shop/#seating">Seating</a>
+    <a href="/shop/#tables">Tables</a>
+    <a href="/shop/#storage">Storage</a>
+    <a href="/shop/#custom">Custom Orders</a>
+  </div>
+  <div class="footer-col">
+    <h5>Studio</h5>
+    <a href="/about/">About Wungu</a>
+    <a href="/process/">Process</a>
+    <a href="/ikat-weaving/">Ikat Weaving</a>
+    <a href="/about/#contact">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h5>Info</h5>
+    <a href="/wood-care/">Wood Care</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/about/#shipping">Shipping</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Wungu Studio, Waingapu, Sumba</span>
+  <span>Made by hand. Not at scale.</span>
+</div>
+
+<script>
+/* ── meta tags (injected into <head> at runtime) ── */
+function setMeta() {
+  document.title = PRODUCT.name + ' — Wungu Sumba Furniture';
+
+  const metas = [
+    ['name', 'description', PRODUCT.description],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'Wungu'],
+    ['property', 'og:title', PRODUCT.name + ' — Wungu Sumba Furniture'],
+    ['property', 'og:description', PRODUCT.description],
+    ['property', 'og:url', 'https://sumbafurniture.com/shop/' + PRODUCT.slug + '/'],
+    ['property', 'og:image', 'https://sumbafurniture.com/og-image.jpg'],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', PRODUCT.name + ' — Wungu Sumba Furniture'],
+    ['name', 'twitter:description', PRODUCT.description],
+    ['name', 'twitter:image', 'https://sumbafurniture.com/og-image.jpg'],
+  ];
+  metas.forEach(([attr, key, val]) => {
+    const el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    el.setAttribute('content', val);
+    document.head.appendChild(el);
+  });
+
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = 'https://sumbafurniture.com/shop/' + PRODUCT.slug + '/';
+  document.head.appendChild(canonical);
+
+  const jsonld = document.createElement('script');
+  jsonld.type = 'application/ld+json';
+  jsonld.text = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: PRODUCT.name,
+    description: PRODUCT.description,
+    brand: { '@type': 'Brand', name: 'Wungu' },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'IDR',
+      price: PRODUCT.priceIDR.replace(/\./g, ''),
+      availability: 'https://schema.org/MadeToOrder',
+      seller: { '@type': 'Organization', name: 'Wungu' }
+    }
+  });
+  document.head.appendChild(jsonld);
+}
+
+/* ── gallery ── */
+function renderGallery() {
+  const el = document.getElementById('gallery');
+  const mainImg = PRODUCT.images[0];
+
+  const thumbsHTML = PRODUCT.images.map((img, i) => `
+    <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="switchImg(this,'${img.src}','${img.alt}')">
+      <img src="${img.thumb}" alt="${img.thumbLabel}">
+    </div>`).join('');
+
+  el.innerHTML = `
+    <div class="gallery-main">
+      <img id="mainImg" src="${mainImg.src}" alt="${mainImg.alt}">
+    </div>
+    <div class="gallery-thumbs">${thumbsHTML}</div>`;
+}
+
+/* ── info panel ── */
+function renderInfo() {
+  const el = document.getElementById('infoPanel');
+
+  const specsHTML = PRODUCT.specs.map(s =>
+    `<tr><td>${s.label}</td><td>${s.value}</td></tr>`).join('');
+
+  const variantsHTML = PRODUCT.variants.length ? `
+    <div class="option-group">
+      <div class="option-label">${PRODUCT.variantLabel}</div>
+      <div class="option-pills">
+        ${PRODUCT.variants.map(v =>
+          `<button class="option-pill ${v.default ? 'active' : ''}" onclick="selectPill(this)">${v.label}</button>`
+        ).join('')}
+      </div>
+      ${PRODUCT.variantNote ? `<div class="option-note">${PRODUCT.variantNote}</div>` : ''}
+    </div>` : '';
+
+  el.innerHTML = `
+    <div>
+      <div class="product-page-cat">${PRODUCT.category}</div>
+      <h1 class="product-page-name">${PRODUCT.name}</h1>
+      <p class="product-page-sub">${PRODUCT.subtitle}</p>
+    </div>
+    <hr class="divider">
+    <div>
+      <div class="product-page-price">IDR ${PRODUCT.priceIDR}</div>
+      <div class="product-page-approx">≈ USD ${PRODUCT.priceUSD} · SGD ${PRODUCT.priceSGD} · EUR ${PRODUCT.priceEUR}</div>
+    </div>
+    <table class="spec-table">${specsHTML}</table>
+    ${variantsHTML}
+    <div class="cta-stack">
+      <a href="/about/#contact?product=${PRODUCT.slug}" class="btn-primary">Inquire to Order</a>
+      <a href="/faq/" class="btn-secondary">Shipping &amp; FAQ</a>
+    </div>
+    <p class="order-note">
+      Made to order in Waingapu. 50% deposit on confirmation, balance before shipping.<br>
+      Ships internationally by sea freight — see <a href="/faq/">FAQ</a> for lead times and destinations.<br>
+      Custom dimensions available on request.
+    </p>`;
+}
+
+/* ── tabs ── */
+function renderTabs() {
+  const tabs = ['Description', 'Dimensions', 'Materials & Care'];
+  const ids  = ['description', 'dimensions', 'care'];
+
+  document.getElementById('detailsTabs').innerHTML = tabs.map((t, i) =>
+    `<button class="dtab ${i === 0 ? 'active' : ''}" onclick="showTab('${ids[i]}', this)">${t}</button>`
+  ).join('');
+
+  /* Description */
+  const descCols = PRODUCT.descriptionCols.map(col => `
+    <div>
+      <h3>${col.heading}</h3>
+      ${col.paragraphs.map(p => `<p>${p}</p>`).join('')}
+    </div>`).join('');
+
+  /* Dimensions */
+  const dimRows = PRODUCT.dimensions.map((d, i) =>
+    `<div class="dim-row ${i === PRODUCT.dimensions.length - 1 ? 'last' : ''}">
+       <span>${d.label}</span><span>${d.value}</span>
+     </div>`).join('');
+
+  /* Care */
+  const careItems = PRODUCT.care.map(c =>
+    `<div class="care-item"><h4>${c.heading}</h4><p>${c.body}</p></div>`).join('');
+
+  document.getElementById('tabContent').innerHTML = `
+    <div class="tab-panel active" id="tab-description">
+      <div class="details-2up">${descCols}</div>
+    </div>
+    <div class="tab-panel" id="tab-dimensions">
+      <div class="details-2up">
+        <div class="dim-diagram">
+          <img src="${PRODUCT.dimensionImg}" alt="${PRODUCT.dimensionImgAlt}">
+        </div>
+        <div>
+          <div class="dim-list">${dimRows}</div>
+          <p class="dim-note">Custom width / depth available within ±15 cm at no extra charge — <a href="/about/#contact">write to us</a>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-care">
+      <div class="care-grid">${careItems}</div>
+    </div>`;
+}
+
+/* ── related ── */
+function renderRelated() {
+  if (!PRODUCT.related.length) return;
+  const cards = PRODUCT.related.map(r => `
+    <a href="/shop/${r.slug}/" class="related-card">
+      <div class="related-img"><img src="${r.img}" alt="${r.name}"></div>
+      <div class="related-meta">
+        <div class="related-name">${r.name}</div>
+        <div class="related-sub">${r.subtitle}</div>
+        <div class="related-price">IDR ${r.price}</div>
+      </div>
+    </a>`).join('');
+
+  document.getElementById('relatedSection').innerHTML = `
+    <div class="related-label">You may also like</div>
+    <div class="related-grid">${cards}</div>`;
+}
+
+/* ── breadcrumb ── */
+function renderBreadcrumb() {
+  document.getElementById('breadcrumb').innerHTML =
+    `<a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>${PRODUCT.name}</span>`;
+}
+
+/* ── interactions ── */
+function switchImg(thumb, src, alt) {
+  document.getElementById('mainImg').src = src;
+  document.getElementById('mainImg').alt = alt;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.dtab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function selectPill(pill) {
+  pill.closest('.option-pills').querySelectorAll('.option-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+}
+
+/* ── mobile drawer ── */
+const menuToggle = document.getElementById('menuToggle');
+const drawer     = document.getElementById('mobileDrawer');
+const overlay    = document.getElementById('drawerOverlay');
+const drawerClose= document.getElementById('drawerClose');
+function openDrawer()  { drawer.classList.add('open');    overlay.classList.add('open'); }
+function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+menuToggle?.addEventListener('click', openDrawer);
+drawerClose?.addEventListener('click', closeDrawer);
+overlay?.addEventListener('click', closeDrawer);
+
+/* ── boot ── */
+setMeta();
+renderBreadcrumb();
+renderGallery();
+renderInfo();
+renderTabs();
+renderRelated();
+</script>
+
+</body>
+</html>

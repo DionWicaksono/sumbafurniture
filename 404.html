@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — Wungu Sumba Furniture</title>
+<meta name="description" content="This page doesn't exist. Browse handmade furniture from Waingapu, Sumba.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sumbafurniture.com/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-obsidian-ink: #1c1717; --color-paper: #ffffff;
+    --color-bone: #f0f0f0; --color-eucalyptus-mist: #a9aea9;
+    --font-main: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow-x: hidden; font-family: var(--font-main); background: var(--color-paper); color: var(--color-obsidian-ink); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: var(--color-obsidian-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--color-eucalyptus-mist); }
+  header { border-bottom: 1px solid var(--color-bone); padding: 18px 36px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--color-obsidian-ink); }
+  .header-utils { display: flex; gap: 24px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .header-utils a { text-decoration: none; }
+  .header-utils a:hover { text-decoration: underline; }
+  .cart-count { display: inline-flex; align-items: center; justify-content: center; background: var(--color-obsidian-ink); color: var(--color-paper); width: 17px; height: 17px; border-radius: 50%; font-size: 10px; font-family: var(--font-mono); line-height: 1; margin-left: 4px; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 36px; text-align: center; }
+  .error-code { font-family: var(--font-mono); font-size: 72px; line-height: 1; letter-spacing: -0.04em; color: var(--color-bone); margin-bottom: 24px; }
+  h1 { font-size: 22px; font-weight: 400; margin-bottom: 12px; }
+  p { font-size: 14px; color: #4a4040; max-width: 360px; line-height: 1.7; margin-bottom: 36px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { display: inline-block; background: var(--color-obsidian-ink); color: var(--color-paper); text-decoration: none; padding: 13px 28px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
+  .btn-primary:hover { background: #3a3030; color: var(--color-paper); }
+  .btn-secondary { display: inline-block; background: transparent; color: var(--color-obsidian-ink); text-decoration: none; padding: 12px 28px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--color-bone); transition: border-color 0.2s; }
+  .btn-secondary:hover { border-color: var(--color-obsidian-ink); color: var(--color-obsidian-ink); }
+  footer { border-top: 1px solid var(--color-bone); padding: 24px 36px; display: flex; justify-content: space-between; font-size: 11px; color: #8a8080; }
+  @media (max-width: 600px) {
+    header { padding: 12px 18px; }
+    main { padding: 48px 24px; }
+    footer { flex-direction: column; gap: 8px; padding: 18px; }
+  }
+  @media (max-width: 480px) {
+    .announcement { font-size: 10px; gap: 6px 18px; }
+    .breadcrumb { padding: 10px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">Wungu</a>
+  <div class="header-utils">
+    <a href="/shop/">Shop</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/cart/">Cart <span class="cart-count" id="cartCountBadge" style="display:none;">0</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="error-code">404</div>
+  <h1>This page doesn't exist</h1>
+  <p>The piece may have been moved, renamed, or this URL was typed incorrectly. Browse the full collection or go back to the homepage.</p>
+  <div class="cta-row">
+    <a href="/shop/" class="btn-primary">Browse the Collection</a>
+    <a href="/" class="btn-secondary">Homepage</a>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Wungu Studio, Waingapu, Sumba</span>
+  <span>Made by hand. Not at scale.</span>
+</footer>
+
+<script>
+function getCart() { try { return JSON.parse(localStorage.getItem('wungu_cart') || '[]'); } catch { return []; } }
+function updateCartBadge() {
+  const total = getCart().reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cartCountBadge');
+  if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'inline-flex' : 'none'; }
+}
+updateCartBadge();
+</script>
+
+</body>
+</html>
